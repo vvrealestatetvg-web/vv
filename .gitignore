@@ -1,0 +1,26 @@
+# Dependencies & build outputs
+node_modules/
+frontend/dist/
+frontend/playwright-report/
+frontend/test-results/
+backend/target/
+*.tsbuildinfo
+*.log
+
+# Environment & secrets
+.env
+.env.local
+.env.production
+*.pem
+*.key
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Uploads
+uploads/
+backend/uploads/

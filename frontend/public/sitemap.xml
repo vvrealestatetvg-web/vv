@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/</loc><priority>1.0</priority></url>
+  <url><loc>/services</loc><priority>0.9</priority></url>
+  <url><loc>/services/real-estate</loc><priority>0.95</priority></url>
+  <url><loc>/services/layout-development</loc><priority>0.8</priority></url>
+  <url><loc>/services/documentation</loc><priority>0.85</priority></url>
+  <url><loc>/services/land-records</loc><priority>0.85</priority></url>
+  <url><loc>/about</loc><priority>0.8</priority></url>
+  <url><loc>/contact</loc><priority>0.85</priority></url>
+  <url><loc>/privacy</loc><priority>0.4</priority></url>
+  <url><loc>/terms</loc><priority>0.4</priority></url>
+</urlset>

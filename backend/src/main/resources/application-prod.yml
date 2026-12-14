@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: jdbc:mysql://${MYSQLHOST:${MYSQL_HOST:localhost}}:${MYSQLPORT:${MYSQL_PORT:3306}}/${MYSQLDATABASE:${MYSQL_DATABASE:vv_real_estate}}?useSSL=true&requireSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata&characterEncoding=UTF-8
+    username: ${MYSQLUSER:${MYSQL_USER:vv_app}}
+    password: ${MYSQLPASSWORD:${MYSQL_PASSWORD}}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+app:
+  security:
+    cookie-secure: ${COOKIE_SECURE:true}
+    cookie-same-site: ${COOKIE_SAME_SITE:Lax}

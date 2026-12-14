@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Manrope', 'Noto Sans Tamil', sans-serif;
+    background-color: #F5F5F5;
+    color: #202020;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', 'Noto Sans Tamil', sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid #202020;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .container-vv {
+    @apply max-w-container mx-auto px-4 sm:px-6 lg:px-10;
+  }
+
+  .card-vv {
+    @apply bg-white rounded-card border border-borderline transition-all duration-300;
+  }
+
+  .card-dark-vv {
+    @apply bg-darkcard text-white rounded-card border border-white/10 transition-all duration-300;
+  }
+
+  .btn-lime {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-lime-electric text-charcoal font-semibold px-6 py-3 text-sm sm:text-base transition-all duration-200 hover:bg-lime-hover active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-charcoal {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-charcoal text-white font-semibold px-6 py-3 text-sm sm:text-base transition-all duration-200 hover:bg-deepblack active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-outline-charcoal {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-charcoal/25 bg-white text-charcoal font-semibold px-6 py-3 text-sm sm:text-base transition-all duration-200 hover:border-charcoal hover:bg-platinum active:scale-[0.98];
+  }
+
+  .input-vv {
+    @apply w-full rounded-xl border border-borderline bg-white px-4 py-3 text-charcoal placeholder:text-mutedtext text-sm sm:text-base transition-colors duration-200 focus:border-charcoal focus:outline-none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

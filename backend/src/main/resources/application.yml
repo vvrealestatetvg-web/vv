@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: vv-real-estate-backend
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:vv_real_estate}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata&characterEncoding=UTF-8
+    username: ${MYSQL_USER:vv_app}
+    password: ${MYSQL_PASSWORD:change_this_secure_db_password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: Asia/Kolkata
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+
+server:
+  port: ${SERVER_PORT:8080}
+  forward-headers-strategy: framework
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+
+app:
+  timezone: Asia/Kolkata
+  security:
+    jwt-secret: ${JWT_SECRET:dev-only-change-in-production-vv-real-estate-64-char-secret-key-2026}
+    jwt-expiration-minutes: ${JWT_EXPIRATION_MINUTES:480}
+    cookie-name: VV_ADMIN_TOKEN
+    cookie-secure: ${COOKIE_SECURE:false}
+    cookie-same-site: ${COOKIE_SAME_SITE:Lax}
+    allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
+  admin:
+    init-username: ${ADMIN_INIT_USERNAME:vvadmin}
+    init-password: ${ADMIN_INIT_PASSWORD:}
+  public-base-url: ${APP_PUBLIC_BASE_URL:http://localhost:5173}
+  upload-dir: ${OFFICE_UPLOAD_DIR:./uploads}
+  data-retention-days: ${DATA_RETENTION_DAYS:730}

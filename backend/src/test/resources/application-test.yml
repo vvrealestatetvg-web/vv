@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:vv_real_estate;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+app:
+  security:
+    jwt-secret: test-only-secret-key-for-vv-real-estate-integration-tests-minimum-64-chars-2026
+    cookie-secure: false
+  admin:
+    init-username: testadmin
+    init-password: TestAdminPassword!2026
+  upload-dir: ./target/test-uploads

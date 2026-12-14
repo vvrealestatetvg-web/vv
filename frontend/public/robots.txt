@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /appointment/manage
+Disallow: /feedback
+
+Sitemap: /sitemap.xml
