@@ -10,6 +10,7 @@ export const ContactPage: React.FC = () => {
   const { t, i18n } = useTranslation();
   const { info } = useBusinessInfo();
   const isTa = i18n.language === 'ta';
+  const [officePhotoState, setOfficePhotoState] = React.useState<'loading' | 'ready' | 'fallback'>('loading');
 
   const [form, setForm] = useState({
     fullName: '',
@@ -102,10 +103,17 @@ export const ContactPage: React.FC = () => {
         <div className="lg:col-span-5 space-y-6">
           <div className="card-vv overflow-hidden">
             <img
-              src={info.officePhotoUrl}
-              alt="V.V Real Estate Office, Thiruvalangadu"
-              className="w-full h-60 object-cover"
+              src={officePhotoState === 'fallback' ? info.officePhotoUrl : '/images/office-night.webp'}
+              alt={officePhotoState === 'fallback' ? 'Office illustration' : 'V.V Real Estate office in Thiruvalangadu (night, retouched image)'}
+              className={officePhotoState === 'fallback' ? 'w-full h-60 object-cover' : 'w-full h-auto aspect-[4/3] object-contain'}
+              loading="lazy"
+              decoding="async"
+              onLoad={() => setOfficePhotoState(state => state === 'fallback' ? state : 'ready')}
+              onError={() => setOfficePhotoState('fallback')}
             />
+            {officePhotoState === 'ready' && (
+              <p className="px-3 py-2 text-xs text-bodytext">{isTa ? 'திருத்தப்பட்ட அலுவலகப் படம்' : 'Retouched office image'}</p>
+            )}
             <div className="p-6 space-y-4">
               <h2 className="font-heading text-2xl font-bold text-charcoal">{info.businessName}</h2>
               <div className="space-y-3 text-sm text-bodytext">

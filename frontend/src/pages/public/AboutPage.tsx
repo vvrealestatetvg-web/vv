@@ -9,6 +9,7 @@ export const AboutPage: React.FC = () => {
   const { t, i18n } = useTranslation();
   const { info } = useBusinessInfo();
   const isTa = i18n.language === 'ta';
+  const [officePhotoState, setOfficePhotoState] = React.useState<'loading' | 'ready' | 'fallback'>('loading');
 
   const timeline = isTa
     ? [
@@ -92,10 +93,17 @@ export const AboutPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div className="lg:col-span-6 rounded-card overflow-hidden border border-borderline shadow-md bg-white">
           <img
-            src={info.officePhotoUrl}
-            alt="V.V Real Estate office in Thiruvalangadu"
-            className="w-full h-80 sm:h-96 object-cover"
+            src={officePhotoState === 'fallback' ? info.officePhotoUrl : '/images/office-day.webp'}
+            alt={officePhotoState === 'fallback' ? 'Office illustration' : 'V.V Real Estate office in Thiruvalangadu (daylight, retouched image)'}
+            className={officePhotoState === 'fallback' ? 'w-full h-80 sm:h-96 object-cover' : 'w-full h-auto aspect-[4/3] object-contain'}
+            loading="lazy"
+            decoding="async"
+            onLoad={() => setOfficePhotoState(state => state === 'fallback' ? state : 'ready')}
+            onError={() => setOfficePhotoState('fallback')}
           />
+          {officePhotoState === 'ready' && (
+            <p className="px-3 py-2 text-xs text-bodytext">{isTa ? 'திருத்தப்பட்ட அலுவலகப் படம்' : 'Retouched office image'}</p>
+          )}
         </div>
         <div className="lg:col-span-6 space-y-4 text-bodytext leading-relaxed">
           <h2 className="font-heading text-3xl font-bold text-charcoal">
